@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  <main class="md:col-span-2">
+    <h2 class="text-2xl font-semibold mb-4">Books</h2>
+    <div class="space-y-4">
+      {% for book in books %}
+        <article class="bg-white p-4 rounded-lg shadow">
+          <h3 class="text-xl font-semibold">{{ book.title }}</h3>
+          <p class="text-sm text-gray-600">By {{ book.author.name }}</p>
+          <p class="text-sm text-gray-600">Published: {{ book.published|default:"—" }}</p>
+          <p class="mt-2 text-sm">Categories:
+            {% if book.categories.all %}
+              {% for cat in book.categories.all %}
+                <span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-xs font-medium mr-1">{{ cat.name }}</span>
+              {% endfor %}
+            {% else %}
+              <span class="text-gray-500">No categories</span>
+            {% endif %}
+          </p>
+        </article>
+      {% empty %}
+        <p>No books yet — add a few in the admin panel.</p>
+      {% endfor %}
+    </div>
+  </main>
+
+  <aside>
+    <h2 class="text-2xl font-semibold mb-4">Categories</h2>
+    <ul class="space-y-2">
+      {% for category in categories %}
+        <li class="bg-white p-3 rounded shadow">{{ category.name }}</li>
+      {% empty %}
+        <li class="text-gray-500">No categories yet.</li>
+      {% endfor %}
+    </ul>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+
+# Virtual environment
+venv/
+
+# Django
+/staticfiles/
+*.log
+
+# VSCode
+.vscode/
+
+# Environment / secret files
+.env
